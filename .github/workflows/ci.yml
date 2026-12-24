@@ -52,7 +52,6 @@ jobs:
     permissions:
       actions: write
       contents: write
-      pages: write
       pull-requests: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -63,9 +62,6 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_URL: ${{ github.event.pull_request.html_url }}
 
-      # Merges made with GITHUB_TOKEN do not trigger push workflows or Pages builds.
+      # Merges made with GITHUB_TOKEN do not trigger push workflows.
       - name: Start Release Please
         run: gh workflow run release-please.yml --repo "$GITHUB_REPOSITORY" --ref main
-
-      - name: Rebuild GitHub Pages
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

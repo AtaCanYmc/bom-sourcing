@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+    types: [ opened, synchronize, reopened, ready_for_review ]
 
 jobs:
   lint-and-validate:
@@ -39,3 +40,32 @@ jobs:
 
       - name: Check Documentation
         run: python3 scripts/check_docs.py
+
+  owner-auto-merge:
+    needs: lint-and-validate
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.user.login == github.repository_owner
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && !github.event.pull_request.draft
+    permissions:
+      actions: write
+      contents: write
+      pages: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Squash-Merge Owner PR
+        run: gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+
+      # Merges made with GITHUB_TOKEN do not trigger push workflows or Pages builds.
+      - name: Start Release Please
+        run: gh workflow run release-please.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Rebuild GitHub Pages
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

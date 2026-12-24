@@ -50,15 +50,9 @@ ln -s "$(pwd)/bom-sourcing" ~/.agents/skills/bom-sourcing
 
 ## Local Verification
 
-Verify that `SKILL.md` contains valid frontmatter keys (`name` and `description`):
+From the repository root, check the frontmatter, links, and BOM fixtures:
 
 ```bash
-python3 -c '
-text = open("bom-sourcing/SKILL.md", encoding="utf-8").read()
-assert text.startswith("---\n"), "Missing YAML frontmatter start"
-frontmatter = text.split("---\n", 2)[1]
-assert "name: bom-sourcing" in frontmatter, "Missing name key"
-assert "description:" in frontmatter, "Missing description key"
-print("SKILL.md frontmatter verified.")
-'
+python3 scripts/check_docs.py
+python3 scripts/validate_bom.py tests/fixtures/*.json
 ```

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bom-sourcing: traceable BOMs from hardware projects</title>
+  <meta name="description" content="An agent skill that reads a hardware project, writes its Bill of Materials, and cites the file and line behind every part.">
+  <link rel="canonical" href="https://atacanymc.com.tr/bom-sourcing/">
+  <link rel="alternate" hreflang="en" href="https://atacanymc.com.tr/bom-sourcing/">
+  <link rel="alternate" hreflang="tr" href="https://atacanymc.com.tr/bom-sourcing/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://atacanymc.com.tr/bom-sourcing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="bom-sourcing: traceable BOMs from hardware projects">
+  <meta property="og:description" content="Every part on the list points back to a line in your project.">
+  <meta property="og:url" content="https://atacanymc.com.tr/bom-sourcing/">
+  <meta property="og:image" content="https://atacanymc.com.tr/bom-sourcing/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f3a94">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="board">
+  <header class="wrap nav">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="36" height="36">bom-sourcing</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/docs/README.md">Docs</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing">GitHub</a>
+    <a href="tr/" lang="tr" hreflang="tr">Türkçe</a>
+  </header>
+  <div class="wrap hero">
+    <h1>Every part on the list points back to a line in your project.</h1>
+    <p class="lede">bom-sourcing is an agent skill that reads a hardware project and writes its Bill of Materials. When you ask, it also compares live prices, stock, and shipping.</p>
+    <div class="command">
+      <pre tabindex="0"><code>npx skills add AtaCanYmc/bom-sourcing</code></pre>
+      <button class="copy" type="button" data-done="Copied" data-failed="Copy failed" aria-live="polite">Copy</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="trace">
+      <svg aria-hidden="true"></svg>
+      <div class="files">
+        <div class="file">
+          <h3>README.md</h3>
+          <ol>
+            <li data-n="11">## Hardware</li>
+            <li data-n="12" data-block="readme" class="lit">ESP32-WROOM-32 dev board, 5V USB</li>
+          </ol>
+        </div>
+        <div class="file">
+          <h3>platformio.ini</h3>
+          <ol>
+            <li data-n="3">[env:esp32dev]</li>
+            <li data-n="4" data-block="pio" class="lit">board = esp32dev</li>
+          </ol>
+        </div>
+        <div class="file">
+          <h3>src/main.cpp</h3>
+          <ol>
+            <li data-n="18" data-block="bme wire">#define BME280_ADDR 0x76</li>
+            <li data-n="19" data-block="bme">Adafruit_BME280 bme;</li>
+            <li data-n="20" data-block="bme"></li>
+            <li data-n="21" data-block="bme">void setup() {</li>
+            <li data-n="22" data-block="bme">  Wire.begin();</li>
+            <li data-n="23" data-block="bme">  bme.begin(BME280_ADDR, &amp;Wire);</li>
+            <li data-n="24" data-block="bme">}</li>
+          </ol>
+        </div>
+      </div>
+      <ul class="parts">
+        <li><button class="part" type="button" aria-pressed="true" data-evidence="readme pio">
+          <span class="name">ESP32-WROOM-32 Development Board</span>
+          <span class="facts"><span>Quantity 1</span><code>confirmed</code></span>
+          <span class="note">Pin count and USB port type still need checking.</span>
+        </button></li>
+        <li><button class="part" type="button" aria-pressed="false" data-evidence="bme">
+          <span class="name">BME280 I2C 3.3V Sensor Module</span>
+          <span class="facts"><span>Quantity 1</span><code>confirmed</code></span>
+          <span class="note">Do not substitute BMP280. It has no humidity sensor.</span>
+        </button></li>
+        <li><button class="part" type="button" aria-pressed="false" data-evidence="readme wire">
+          <span class="name">5V USB Cable and Jumper Wires</span>
+          <span class="facts"><span>Quantity unknown</span><code>inferred_required</code></span>
+          <span class="note">No file names these. The board and the I2C wiring need them.</span>
+        </button></li>
+      </ul>
+    </div>
+    <p class="source-note">Select a part to see its evidence. The parts are shortened from the repository's <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/tests/fixtures/offline-hardware.json">offline test fixture</a>. The file excerpts are illustrative.</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="wrap">
+    <h2>It tells you what it does not know</h2>
+    <p class="intro">A wrong part costs more than a blank cell. When the evidence is weak, the skill says so instead of filling the gap.</p>
+    <table class="cases">
+      <thead><tr><th scope="col">In your project</th><th scope="col">In your BOM</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The README lists 2 temperature probes. The config defines 3.</th><td>Quantity is <code>null</code>. The note cites both files and asks you which is right.</td></tr>
+        <tr><th scope="row">The firmware drives an OLED over I2C. A cheaper listing is SPI only.</th><td>The listing is rejected as incompatible, whatever it costs.</td></tr>
+        <tr><th scope="row">The probes share a 1-Wire bus. Nobody mentions a pull-up resistor.</th><td>A 4.7k resistor is added as <code>inferred_required</code>, with the config lines that imply it.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap">
+    <h2>Offline until you say otherwise</h2>
+    <p class="intro">Reading your project and querying stores are separate steps. If you do not choose, the skill has the agent ask before it uses the network.</p>
+    <div class="modes">
+      <div class="mode">
+        <h3>Offline BOM</h3>
+        <ul>
+          <li>Reads code, configs, pinouts, schematics, and notes</li>
+          <li>Normalizes part names and flags missing parts</li>
+          <li>Makes no catalog calls and reports no prices</li>
+        </ul>
+      </div>
+      <div class="mode">
+        <h3>Live sourcing, on request</h3>
+        <ul>
+          <li>Sends part search terms, never project files or credentials</li>
+          <li>Checks each listing against voltage, bus, and size limits</li>
+          <li>Compares one store with a split order, shipping included</li>
+          <li>Stops at the comparison and never places an order</li>
+        </ul>
+      </div>
+    </div>
+    <p class="more">Live prices come from <a href="https://github.com/AtaCanYmc/robo-market-search">robo-market-search</a>, installed separately.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Ten fields, same shape every time</h2>
+    <p class="intro">Ask for JSON and you get an array that follows a <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/schemas/bom-output.schema.json">published schema</a>. The repository includes a validator that needs only Python.</p>
+    <dl class="fields">
+      <div><dt><code>raw_name</code></dt><dd>The project's own wording</dd></div>
+      <div><dt><code>canonical_name</code></dt><dd>A standard name you can search for</dd></div>
+      <div><dt><code>quantity</code></dt><dd>A positive integer, or null when unknown</dd></div>
+      <div><dt><code>status</code></dt><dd>Confirmed, inferred, or optional</dd></div>
+      <div><dt><code>source_files</code></dt><dd>The path and line behind the part</dd></div>
+      <div><dt><code>constraints</code></dt><dd>Voltage, protocol, size, and connector limits</dd></div>
+      <div><dt><code>search_queries</code></dt><dd>Part codes plus Turkish and English terms</dd></div>
+      <div><dt><code>match_confidence</code></dt><dd>How well a store listing fits</dd></div>
+      <div><dt><code>stock_status</code></dt><dd>What the store showed at query time</dd></div>
+      <div><dt><code>notes</code></dt><dd>Conflicts, assumptions, and warnings</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Install it, then ask for a BOM</h2>
+    <div class="install">
+      <div>
+        <h3>Any supported agent</h3>
+        <p>Uses the Skills CLI. Add <code>-g</code> for all projects.</p>
+        <pre><code>npx skills add AtaCanYmc/bom-sourcing</code></pre>
+      </div>
+      <div>
+        <h3>Claude Code plugin</h3>
+        <p>Run both lines inside a session.</p>
+        <pre><code>/plugin marketplace add AtaCanYmc/bom-sourcing
+/plugin install bom-sourcing@bom-sourcing</code></pre>
+      </div>
+      <div>
+        <h3>Ask for an offline BOM</h3>
+        <p>Open your agent in the hardware project first.</p>
+        <pre><code>Extract an offline BOM from this project. Include JSON.</code></pre>
+      </div>
+      <div>
+        <h3>Ask for live prices</h3>
+        <p>Give the destination, currency, and quantity.</p>
+        <pre><code>Source this BOM live. Deliver to Ankara, prices in TRY, enough for 2 units.</code></pre>
+      </div>
+    </div>
+    <p class="more">For Cursor, Antigravity, Gemini CLI, and troubleshooting, read the <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/docs/getting-started.md">getting started guide</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Open source under the <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/LICENSE">MIT License</a></p>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/CONTRIBUTING.md">Contribute</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/SECURITY.md">Security</a>
+  </div>
+</footer>
+</body>
+</html>

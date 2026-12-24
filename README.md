@@ -131,15 +131,15 @@ Pass your own file to `validate_bom.py` to check JSON that an agent produced.
 
 ## Frequently Asked Questions
 
-#### Does live sourcing upload project source files or credentials?
+### Does live sourcing upload project source files or credentials?
 
 The skill instructs the agent to submit component search terms only. Project files, secrets, credentials, and unrelated code must stay local. Offline mode calls no catalog tools at all.
 
-#### Why does the skill verify catalog optimizer results?
+### Why does the skill verify catalog optimizer results?
 
 An optimizer can select an electrically incompatible variant, use stale shipping defaults, or mishandle repeated quantities. The skill treats its output as evidence to check against the project's constraints before recommending a plan.
 
-#### Can I use the skill in private or commercial repositories?
+### Can I use the skill in private or commercial repositories?
 
 Yes. The MIT License permits private, internal, and commercial use with attribution.
 

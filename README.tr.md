@@ -131,15 +131,15 @@ Bir ajanın ürettiği JSON çıktısını denetlemek için kendi dosyanızı `v
 
 ## Sıkça Sorulan Sorular
 
-#### Canlı tedarik proje kaynak dosyalarını veya kimlik bilgilerini yükler mi?
+### Canlı tedarik proje kaynak dosyalarını veya kimlik bilgilerini yükler mi?
 
 Yetenek, ajana yalnızca bileşen arama terimlerini göndermesini söyler. Proje dosyaları, gizli anahtarlar, kimlik bilgileri ve ilgisiz kodlar yerel ortamda kalmalıdır. Çevrimdışı mod hiçbir katalog aracını çağırmaz.
 
-#### Katalog optimizasyon sonuçları neden doğrulanır?
+### Katalog optimizasyon sonuçları neden doğrulanır?
 
 Optimizasyon aracı elektriksel olarak uyumsuz bir varyant seçebilir, güncel olmayan kargo varsayımları kullanabilir veya tekrar eden adetleri hatalı işleyebilir. Yetenek, bir plan önermeden önce bu çıktıyı projenin kısıtlarına göre denetlenecek kanıt olarak ele alır.
 
-#### Bu yeteneği kapalı veya ticari depolarda kullanabilir miyim?
+### Bu yeteneği kapalı veya ticari depolarda kullanabilir miyim?
 
 Evet. MIT Lisansı atıf koşuluyla özel, kurum içi ve ticari kullanıma izin verir.
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.3](https://github.com/AtaCanYmc/bom-sourcing/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ci:** remove redundant Pages build request ([#8](https://github.com/AtaCanYmc/bom-sourcing/issues/8)) ([a8cb063](https://github.com/AtaCanYmc/bom-sourcing/commit/a8cb06339e0a1a34b03f638b074b0e538ed6ee1e))
+* **ci:** run owner auto-merge after validation passes ([#7](https://github.com/AtaCanYmc/bom-sourcing/issues/7)) ([4d454dc](https://github.com/AtaCanYmc/bom-sourcing/commit/4d454dc031408869e42b9dbec2475600c52e9949))
+
+
+### Documentation
+
+* add website and getting started guide, restructure READMEs ([70de60a](https://github.com/AtaCanYmc/bom-sourcing/commit/70de60a0e0c6aef238960107530857d0d11e4ed1))
+* add website and getting started guide, restructure READMEs ([f127045](https://github.com/AtaCanYmc/bom-sourcing/commit/f127045d0c707b78209cdf1d4a3eb0051d2019b8))
+* fix README heading levels and allow linked images in lint config ([f120677](https://github.com/AtaCanYmc/bom-sourcing/commit/f12067762076ed9ce16c29543d527bc0cbbf0305))
+* upgrade workflow architecture diagrams ([f1e75d3](https://github.com/AtaCanYmc/bom-sourcing/commit/f1e75d3af67928f486d7d9df697523db138b7392))
+
 ## [0.1.2](https://github.com/AtaCanYmc/bom-sourcing/compare/v0.1.1...v0.1.2) (2026-11-23)
 
 

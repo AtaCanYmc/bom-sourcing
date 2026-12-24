@@ -37,37 +37,28 @@ When editing [bom-sourcing/SKILL.md](bom-sourcing/SKILL.md):
 
 ## Local Verification
 
-Run schema validation, governance checks, and link validation from the repository root:
+Run both checks from the repository root. They need Python 3.8 or later and no packages. CI runs the same commands.
 
 ```bash
 python3 scripts/validate_bom.py tests/fixtures/*.json
+python3 scripts/check_docs.py
 ```
+
+`check_docs.py` verifies required files, `SKILL.md` frontmatter, writing rules, and every internal link and anchor in Markdown and HTML files.
+
+## Editing the Website
+
+The site is static HTML in `docs/`, with no build step. English lives in [docs/index.html](docs/index.html) and Turkish in [docs/tr/index.html](docs/tr/index.html). Both share `docs/assets/site.css` and `docs/assets/site.js`. Change both languages in the same pull request, then preview locally:
 
 ```bash
-python3 -c '
-import glob, os, re, sys
-
-for f in ["README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "ROADMAP.md", "bom-sourcing/SKILL.md"]:
-    assert os.path.isfile(f), f"Missing {f}"
-
-text = open("bom-sourcing/SKILL.md", encoding="utf-8").read()
-assert text.startswith("---\n") and "name: bom-sourcing" in text.split("---\n", 2)[1]
-
-for f in glob.glob("**/*.md", recursive=True):
-    content = re.sub(r"```[\s\S]*?```", "", open(f, encoding="utf-8").read())
-    content = re.sub(r"`[^`]*`", "", content)
-    for link in re.findall(r"\[.*?\]\((?!https?://|mailto:)(.*?)(?:#.*)?\)", content):
-        link = link.strip().split("?")[0]
-        if link and not link.startswith("#"):
-            target = os.path.normpath(os.path.join(os.path.dirname(f), link))
-            assert os.path.exists(target), f"Broken link: {f} -> {link}"
-print("All local checks passed.")
-'
+python3 -m http.server 8000 --directory docs
 ```
+
+The BOM rows in the site example come from [tests/fixtures/offline-hardware.json](tests/fixtures/offline-hardware.json). Update the page when that fixture changes.
 
 ## Pull Request Checklist
 
 - Commits adhere to Conventional Commits.
-- All modified Markdown files pass internal link checks.
+- `scripts/validate_bom.py` and `scripts/check_docs.py` pass.
 - No secrets, local environment files, or IDE metadata are committed.
 - Documentation stays aligned with [bom-sourcing/SKILL.md](bom-sourcing/SKILL.md).

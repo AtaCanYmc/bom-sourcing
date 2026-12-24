@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bom-sourcing: donanım projelerinden izlenebilir BOM</title>
+  <meta name="description" content="Donanım projenizi okuyup Malzeme Listesini (BOM) yazan ve her parça için dosya ile satırı kaynak gösteren ajan yeteneği.">
+  <link rel="canonical" href="https://atacanymc.com.tr/bom-sourcing/tr/">
+  <link rel="alternate" hreflang="en" href="https://atacanymc.com.tr/bom-sourcing/">
+  <link rel="alternate" hreflang="tr" href="https://atacanymc.com.tr/bom-sourcing/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://atacanymc.com.tr/bom-sourcing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="bom-sourcing: donanım projelerinden izlenebilir BOM">
+  <meta property="og:description" content="Listedeki her parça projenizdeki bir satıra dayanır.">
+  <meta property="og:url" content="https://atacanymc.com.tr/bom-sourcing/tr/">
+  <meta property="og:image" content="https://atacanymc.com.tr/bom-sourcing/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f3a94">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="board">
+  <header class="wrap nav">
+    <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="36" height="36">bom-sourcing</a>
+    <a href="#install">Kurulum</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/docs/README.md">Dokümanlar</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing">GitHub</a>
+    <a href="../" lang="en" hreflang="en">English</a>
+  </header>
+  <div class="wrap hero">
+    <h1>Listedeki her parça projenizdeki bir satıra dayanır.</h1>
+    <p class="lede">bom-sourcing, donanım projenizi okuyup Malzeme Listesini (BOM) yazan bir ajan yeteneğidir. İstediğinizde canlı fiyatları, stokları ve kargoyu da karşılaştırır.</p>
+    <div class="command">
+      <pre tabindex="0"><code>npx skills add AtaCanYmc/bom-sourcing</code></pre>
+      <button class="copy" type="button" data-done="Kopyalandı" data-failed="Kopyalanamadı" aria-live="polite">Kopyala</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="trace">
+      <svg aria-hidden="true"></svg>
+      <div class="files">
+        <div class="file">
+          <h3>README.md</h3>
+          <ol>
+            <li data-n="11">## Hardware</li>
+            <li data-n="12" data-block="readme" class="lit">ESP32-WROOM-32 dev board, 5V USB</li>
+          </ol>
+        </div>
+        <div class="file">
+          <h3>platformio.ini</h3>
+          <ol>
+            <li data-n="3">[env:esp32dev]</li>
+            <li data-n="4" data-block="pio" class="lit">board = esp32dev</li>
+          </ol>
+        </div>
+        <div class="file">
+          <h3>src/main.cpp</h3>
+          <ol>
+            <li data-n="18" data-block="bme wire">#define BME280_ADDR 0x76</li>
+            <li data-n="19" data-block="bme">Adafruit_BME280 bme;</li>
+            <li data-n="20" data-block="bme"></li>
+            <li data-n="21" data-block="bme">void setup() {</li>
+            <li data-n="22" data-block="bme">  Wire.begin();</li>
+            <li data-n="23" data-block="bme">  bme.begin(BME280_ADDR, &amp;Wire);</li>
+            <li data-n="24" data-block="bme">}</li>
+          </ol>
+        </div>
+      </div>
+      <ul class="parts">
+        <li><button class="part" type="button" aria-pressed="true" data-evidence="readme pio">
+          <span class="name">ESP32-WROOM-32 Development Board</span>
+          <span class="facts"><span>Adet 1</span><code>confirmed</code></span>
+          <span class="note">Pin sayısı ve USB port tipi henüz doğrulanmadı.</span>
+        </button></li>
+        <li><button class="part" type="button" aria-pressed="false" data-evidence="bme">
+          <span class="name">BME280 I2C 3.3V Sensor Module</span>
+          <span class="facts"><span>Adet 1</span><code>confirmed</code></span>
+          <span class="note">Yerine BMP280 kullanmayın. Nem sensörü yoktur.</span>
+        </button></li>
+        <li><button class="part" type="button" aria-pressed="false" data-evidence="readme wire">
+          <span class="name">5V USB Cable and Jumper Wires</span>
+          <span class="facts"><span>Adet bilinmiyor</span><code>inferred_required</code></span>
+          <span class="note">Hiçbir dosyada adı geçmiyor. Kart ve I2C bağlantısı bunları gerektiriyor.</span>
+        </button></li>
+      </ul>
+    </div>
+    <p class="source-note">Kanıtını görmek için bir parça seçin. Parçalar, depodaki <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/tests/fixtures/offline-hardware.json">çevrimdışı test örneğinden</a> kısaltılıp çevrildi. Dosya alıntıları temsilidir.</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="wrap">
+    <h2>Bilmediğini size söyler</h2>
+    <p class="intro">Yanlış parça, boş bir hücreden pahalıya gelir. Kanıt zayıfsa yetenek boşluğu doldurmaz, durumu açıkça yazar.</p>
+    <table class="cases">
+      <thead><tr><th scope="col">Projenizde</th><th scope="col">BOM çıktınızda</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">README 2 sıcaklık probu yazıyor. Yapılandırma dosyası 3 tane tanımlıyor.</th><td>Adet <code>null</code> olur. Not iki dosyayı da gösterir ve hangisinin doğru olduğunu sorar.</td></tr>
+        <tr><th scope="row">Yazılım OLED ekranı I2C ile sürüyor. Daha ucuz ürün yalnızca SPI destekliyor.</th><td>Ürün, fiyatı ne olursa olsun uyumsuz sayılıp elenir.</td></tr>
+        <tr><th scope="row">Problar aynı 1-Wire hattını paylaşıyor. Pull-up direncinden söz edilmiyor.</th><td>4.7k direnç, onu gerektiren satırlarla birlikte <code>inferred_required</code> olarak eklenir.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap">
+    <h2>Siz aksini söyleyene kadar çevrimdışı</h2>
+    <p class="intro">Projenizi okumak ve mağazaları sorgulamak ayrı adımlardır. Seçim yapmazsanız ajan ağı kullanmadan önce size sorar.</p>
+    <div class="modes">
+      <div class="mode">
+        <h3>Çevrimdışı BOM</h3>
+        <ul>
+          <li>Kodu, yapılandırmaları, pin tablolarını, şemaları ve notları okur</li>
+          <li>Parça adlarını standartlaştırır, eksik parçaları işaretler</li>
+          <li>Katalog sorgusu yapmaz, fiyat bildirmez</li>
+        </ul>
+      </div>
+      <div class="mode">
+        <h3>İsteğe bağlı canlı tedarik</h3>
+        <ul>
+          <li>Yalnızca parça arama terimlerini gönderir, proje dosyalarını veya kimlik bilgilerini asla göndermez</li>
+          <li>Her ürünü gerilim, veri yolu ve boyut sınırlarına göre denetler</li>
+          <li>Tek mağazayı bölünmüş siparişle kargo dahil karşılaştırır</li>
+          <li>Karşılaştırmada durur, asla sipariş vermez</li>
+        </ul>
+      </div>
+    </div>
+    <p class="more">Canlı fiyatlar, ayrıca kurulan <a href="https://github.com/AtaCanYmc/robo-market-search">robo-market-search</a> aracından gelir.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>On alan, her seferinde aynı yapı</h2>
+    <p class="intro">JSON istediğinizde <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/schemas/bom-output.schema.json">yayımlanmış şemaya</a> uyan bir dizi alırsınız. Depoda yalnızca Python gerektiren bir doğrulayıcı da bulunur.</p>
+    <dl class="fields">
+      <div><dt><code>raw_name</code></dt><dd>Projede geçen ifade</dd></div>
+      <div><dt><code>canonical_name</code></dt><dd>Aranabilir standart ad</dd></div>
+      <div><dt><code>quantity</code></dt><dd>Pozitif tam sayı, bilinmiyorsa null</dd></div>
+      <div><dt><code>status</code></dt><dd>Doğrulanmış, çıkarılmış veya isteğe bağlı</dd></div>
+      <div><dt><code>source_files</code></dt><dd>Parçanın dayandığı dosya ve satır</dd></div>
+      <div><dt><code>constraints</code></dt><dd>Gerilim, protokol, boyut ve konnektör sınırları</dd></div>
+      <div><dt><code>search_queries</code></dt><dd>Parça kodları, Türkçe ve İngilizce terimler</dd></div>
+      <div><dt><code>match_confidence</code></dt><dd>Mağaza ürününün ne kadar uyduğu</dd></div>
+      <div><dt><code>stock_status</code></dt><dd>Sorgu anında mağazada görünen stok</dd></div>
+      <div><dt><code>notes</code></dt><dd>Çelişkiler, varsayımlar ve uyarılar</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Kurun, ardından BOM isteyin</h2>
+    <div class="install">
+      <div>
+        <h3>Desteklenen tüm ajanlar</h3>
+        <p>Skills CLI kullanır. Tüm projeler için <code>-g</code> ekleyin.</p>
+        <pre><code>npx skills add AtaCanYmc/bom-sourcing</code></pre>
+      </div>
+      <div>
+        <h3>Claude Code eklentisi</h3>
+        <p>İki satırı da oturum içinde çalıştırın.</p>
+        <pre><code>/plugin marketplace add AtaCanYmc/bom-sourcing
+/plugin install bom-sourcing@bom-sourcing</code></pre>
+      </div>
+      <div>
+        <h3>Çevrimdışı BOM isteyin</h3>
+        <p>Önce ajanınızı donanım projesinde açın.</p>
+        <pre><code>Bu projeden çevrimdışı BOM çıkar. JSON da ekle.</code></pre>
+      </div>
+      <div>
+        <h3>Canlı fiyat isteyin</h3>
+        <p>Teslimat yerini, para birimini ve adedi verin.</p>
+        <pre><code>Bu BOM için canlı tedarik yap. Teslimat Ankara, fiyatlar TRY, 2 cihaza yetecek kadar.</code></pre>
+      </div>
+    </div>
+    <p class="more">Cursor, Antigravity, Gemini CLI ve sorun giderme için <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/docs/getting-started.md">başlangıç rehberini</a> (İngilizce) okuyun.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/LICENSE">MIT Lisansı</a> ile açık kaynak</p>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/CHANGELOG.md">Değişiklik günlüğü</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/CONTRIBUTING.md">Katkıda bulunun</a>
+    <a href="https://github.com/AtaCanYmc/bom-sourcing/blob/main/SECURITY.md">Güvenlik</a>
+  </div>
+</footer>
+</body>
+</html>
